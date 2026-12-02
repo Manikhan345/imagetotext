@@ -1,0 +1,43 @@
+<!--{
+  "path": "/about",
+  "title": "About Image to Text",
+  "description": "Who makes Image to Text, how the tool reads your images, and how we test it.",
+  "updated": "2026-12-02",
+  "schema": [
+    { "@context": "https://schema.org", "@type": "AboutPage", "name": "About {{siteName}}", "url": "{{url}}",
+      "publisher": { "@type": "Organization", "name": "Tech Cube Org" } }
+  ]
+}-->
+<section class="hero">
+  <div class="wrap col">
+    <h1>About {{siteName}}</h1>
+    <p class="lead">{{siteName}} is a free tool that reads the words in your images. It is made by {{owner}}, a small team that builds simple tools anyone can use for free.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap col prose">
+    <h2>Why we made it</h2>
+    <p>Most image to text sites upload your photo to their server. Many also limit how many images you can read, or ask you to sign up. We wanted a tool that is free, has no sign up, and keeps your images on your own device.</p>
+
+    <h2>How it works</h2>
+    <p>The tool uses Tesseract, a well known open-source reading engine. It runs inside your browser through Tesseract.js. Before reading, our own clean-up step makes the image easier to read. It turns the image gray, flips light text on dark backgrounds, removes shadows, enlarges small text and straightens tilted photos.</p>
+    <p>Your image is not sent to us or to anyone else. Your browser only downloads the engine and the language file it needs.</p>
+
+    <h2>How we test it</h2>
+    <p>We test each tool with images where we know every letter, so we can count the mistakes. We share those results on the tool pages, including the cases where it does badly. If a tool cannot do something well, like reading handwriting, we say so.</p>
+
+    <h2>Credits</h2>
+    <ul>
+      <li>Tesseract OCR engine, Apache License 2.0</li>
+      <li>Tesseract.js, Apache License 2.0</li>
+      <li>heic2any, MIT License, used to open iPhone HEIC photos</li>
+    </ul>
+
+    <div data-if-email>
+      <h2>Contact</h2>
+      <p>Questions, bugs or ideas? Email us at <a href="mailto:{{contactEmail}}">{{contactEmail}}</a>.</p>
+      <p>If a result looks wrong, tell us what kind of image it was. It helps us make the tool better.</p>
+    </div>
+  </div>
+</section>

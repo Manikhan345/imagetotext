@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="{{robots}}">
+<link rel="canonical" href="{{url}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{siteName}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{description}}">
+<meta name="theme-color" content="#14161b">
+<link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{root}}assets/css/site.css">
+{{schema}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="{{home}}">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6" fill="currentColor"/><rect x="8" y="10" width="16" height="3" rx="1.5" fill="#ffd23f"/><rect x="8" y="16" width="12" height="2.4" rx="1.2" fill="#fff"/><rect x="8" y="21" width="14" height="2.4" rx="1.2" fill="#fff"/></svg>
+      <span>{{siteName}}</span>
+    </a>
+    <nav class="nav" aria-label="Main">{{nav}}</nav>
+  </div>
+</header>
+<main id="main">
+{{body}}
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-brand"><strong>{{siteName}}</strong> is a free tool by {{owner}}. Text is read in your browser with the open-source Tesseract engine.</p>
+    <nav class="foot-links" aria-label="Footer">{{footerLinks}}</nav>
+    <p class="foot-copy">© {{year}} {{owner}}</p>
+  </div>
+</footer>
+</body>
+</html>

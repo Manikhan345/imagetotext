@@ -1,0 +1,11 @@
+{
+  "name": "image-to-text",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Image to Text: free browser OCR site",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs --preview"
+  },
+  "engines": { "node": ">=18" }
+}

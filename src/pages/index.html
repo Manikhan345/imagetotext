@@ -1,0 +1,207 @@
+<!--{
+  "path": "/",
+  "title": "Image to Text Converter: Free OCR to Copy Text from Images",
+  "description": "Turn a photo, screenshot or scan into text you can copy. Free online OCR in 20 languages. It runs in your browser, so your images are never uploaded.",
+  "updated": "2026-12-02",
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Image to Text Converter",
+      "url": "{{url}}",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (works in a web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Free online OCR that reads text from JPG, PNG, WebP, HEIC, BMP and GIF images in 20 languages, right in the browser."
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "How to convert an image to text",
+      "step": [
+        { "@type": "HowToStep", "name": "Add your image", "text": "Click Choose images, drop your files on the box, or paste a screenshot with Ctrl+V. You can add up to 20 images at once." },
+        { "@type": "HowToStep", "name": "Pick the language", "text": "Choose the language of the text in your image. English is set by default." },
+        { "@type": "HowToStep", "name": "Wait for the text", "text": "The tool cleans up the image and reads it. A bar shows how far it has got." },
+        { "@type": "HowToStep", "name": "Check and save", "text": "Read the text and fix any mistakes in the box. Then click Copy text or Download .txt." }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is this image to text converter free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free, with no sign up and no daily limit. You can add up to 20 images at a time, and then add more when those are done." } },
+        { "@type": "Question", "name": "Can it read handwriting?", "acceptedAnswer": { "@type": "Answer", "text": "Not well. The reading engine is trained on printed text. Neat block letters sometimes work, but joined handwriting usually comes out wrong. We say this up front so you do not waste time." } },
+        { "@type": "Question", "name": "Does it work on iPhone and Android?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open this page in Safari or Chrome on your phone and choose a photo. iPhone HEIC photos work too. Phones also have their own option: Live Text on iPhone and Google Lens on Android. This tool is handy when you need many images at once, a .txt file, or a computer." } },
+        { "@type": "Question", "name": "How do I get the text into Word?", "acceptedAnswer": { "@type": "Answer", "text": "Click Copy text, open Word, and paste. Or click Download .txt and open the file in Word. You get the words only. Fonts, colors, tables and columns are not kept." } },
+        { "@type": "Question", "name": "Is this an AI image to text tool?", "acceptedAnswer": { "@type": "Answer", "text": "It uses Tesseract, an open-source reading engine. Since version 4, Tesseract reads lines of text with a neural network, which is a type of AI. It does not describe pictures. It only reads the words in them." } },
+        { "@type": "Question", "name": "Why are some words wrong?", "acceptedAnswer": { "@type": "Answer", "text": "Most mistakes come from a tilted or dark photo, tiny text, a fancy font, or the wrong language setting. Check the tips on this page, then try again. The note above each result shows how sure the tool is." } }
+      ]
+    }
+  ]
+}-->
+<section class="hero">
+  <div class="wrap">
+    <h1>Image to Text Converter</h1>
+    <p class="lead">Add a photo, screenshot or scan. The tool reads the words in it and gives you text you can copy, edit or save. It is free and works in your browser, so your images never leave your device.</p>
+
+    <div id="ocr-tool" class="tool" data-lang-path="{{root}}lang/">
+      <div class="tool-in">
+        <label id="ocr-drop" class="drop" for="ocr-file">
+          <input type="file" id="ocr-file" class="sr" accept="image/*,.heic,.heif" multiple>
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <rect x="22" y="8" width="76" height="104" rx="8" fill="#fff" stroke="#14161b" stroke-width="3"/>
+            <rect x="34" y="28" width="52" height="6" rx="3" fill="#14161b"/>
+            <rect x="34" y="44" width="44" height="5" rx="2.5" fill="#9a9ca3"/>
+            <rect x="34" y="58" width="50" height="5" rx="2.5" fill="#9a9ca3"/>
+            <rect x="34" y="72" width="38" height="5" rx="2.5" fill="#9a9ca3"/>
+            <rect x="34" y="86" width="46" height="5" rx="2.5" fill="#9a9ca3"/>
+            <rect class="scan" x="12" y="22" width="96" height="16" rx="4" fill="#ffd23f" opacity=".75"/>
+          </svg>
+          <span class="drop-cta">Choose images</span>
+          <p class="drop-sub">or drop them here. You can also paste a screenshot with Ctrl+V. JPG, PNG, WebP, HEIC, BMP and GIF. Up to 20 at once.</p>
+        </label>
+
+        <div class="opts">
+          <label class="field" for="ocr-lang">Language of the text
+            <select id="ocr-lang"></select>
+          </label>
+          <label class="chk" id="ocr-eng-wrap" hidden><input type="checkbox" id="ocr-eng" checked>
+            <span>Also read English words<small>Good for text that mixes two languages.</small></span>
+          </label>
+          <label class="chk"><input type="checkbox" id="ocr-clean" checked>
+            <span>Clean up the image first<small>Straightens tilted photos, removes shadows and enlarges small text. Turn it off if a result looks worse.</small></span>
+          </label>
+          <p class="safe"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Your images are not uploaded. The reading happens on your device.</span></p>
+        </div>
+      </div>
+
+      <div id="ocr-status" class="status" role="status" hidden>
+        <span id="ocr-status-text"></span>
+        <div class="track"><div id="ocr-bar"></div></div>
+      </div>
+      <div id="ocr-all" class="allbar" hidden>
+        <button type="button" class="btn btn-ink" data-all="copy">Copy all text</button>
+        <button type="button" class="btn" data-all="dl">Download all as .txt</button>
+        <button type="button" class="btn btn-quiet" data-all="clear">Clear all</button>
+      </div>
+      <div id="ocr-results" class="results" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>How to convert an image to text</h2>
+      <ol class="steps">
+        <li><strong>Add your image.</strong> Click Choose images, drop files on the box, or paste a screenshot with Ctrl+V. You can add up to 20 images at once.</li>
+        <li><strong>Pick the language.</strong> Choose the language of the words in your image. English is set by default.</li>
+        <li><strong>Wait a moment.</strong> The tool cleans up the image and reads it. The first time, your browser also downloads the reading engine and the language file. After that it starts faster.</li>
+        <li><strong>Check and save.</strong> Read the text and fix any mistakes right in the box. Then click Copy text or Download .txt.</li>
+      </ol>
+    </div>
+    <figure>
+      <img src="{{root}}assets/img/image-to-text-example.webp" width="1200" height="600" alt="Image to text" loading="lazy">
+      <figcaption>A tilted photo with a dark shadow, and the text the tool got from it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap col">
+    <h2>What we found when we tested it</h2>
+    <p>We wanted to know which photos read well and which do not. So we made test images of a short note with names, times, a phone number, an email and a price. We knew every letter in the note. Then we ran each image through this tool's clean-up step and the same reading engine it uses, and counted how many characters came out right.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Test image</th><th class="num">Clean-up off</th><th class="num">Clean-up on</th></tr></thead>
+        <tbody>
+          <tr><td>Clear screenshot, normal size text</td><td class="num">100%</td><td class="num good">100%</td></tr>
+          <tr><td>White text on a dark background</td><td class="num">100%</td><td class="num good">100%</td></tr>
+          <tr><td>Very small text (10 pixels tall)</td><td class="num">91.5%</td><td class="num good">100%</td></tr>
+          <tr><td>Phone photo with a dark shadow on one side</td><td class="num">71.6%</td><td class="num good">99%</td></tr>
+          <tr><td>Photo tilted 8 degrees</td><td class="num">18.3%</td><td class="num good">100%</td></tr>
+          <tr><td>Photo tilted 12 degrees, with a shadow</td><td class="num">0%</td><td class="num good">100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">These were test images made on a computer. Real photos can score lower. But the lesson holds: a tilt or a shadow causes most bad results, and the clean-up step fixes a lot of it. A tilt of up to 5 degrees was fine even without clean-up. Past that, accuracy fell fast.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>Tips for the best result</h2>
+      <ul class="ticks">
+        <li><strong>Hold the phone flat above the page.</strong> The tool can straighten a tilt of up to 15 degrees. If the image is sideways, click Rotate and read again.</li>
+        <li><strong>Use even light.</strong> Avoid glare from a lamp or window. Shadows are easier to fix than glare, because glare hides the letters.</li>
+        <li><strong>Crop to the text.</strong> Cut out pictures, borders and the table under the page.</li>
+        <li><strong>Make tiny text bigger.</strong> Zoom in before you take a screenshot. The tool enlarges small images, but it cannot add detail that is not there.</li>
+        <li><strong>Pick the right language.</strong> With the wrong one, letters like é, ñ or ü often come out wrong.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What it cannot do</h2>
+      <ul class="ticks crosses">
+        <li><strong>Handwriting.</strong> The engine is trained on printed text. Joined handwriting usually comes out wrong.</li>
+        <li><strong>Layout.</strong> You get plain text. Fonts, colors and tables are not kept. Pages with two columns are read one column at a time, so check the order.</li>
+        <li><strong>Busy backgrounds.</strong> Text on a photo, a pattern or a logo is hard to read.</li>
+        <li><strong>PDF files.</strong> This page reads images only.</li>
+        <li><strong>Huge images.</strong> Images longer than 4,000 pixels are made smaller first, so the tool stays fast.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap col">
+    <h2>Where do your images go?</h2>
+    <p>Nowhere. Many image to text sites upload your file to their server to read it. This one does not. The reading engine runs inside your browser, on your own phone or computer.</p>
+    <p>The first time you use it, your browser downloads two things: the reading engine and the file for your language. The English file is about 2 MB. Other languages are between 0.4 MB and 3 MB. Your browser keeps the language file, so the next visit starts faster.</p>
+    <p>This matters for private things like bills, letters, ID cards and work notes. Your image and the text from it stay on your device.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap col">
+    <h2>Languages it can read</h2>
+    <ul class="langs">
+      <li>English</li><li>Spanish</li><li>French</li><li>German</li><li>Italian</li><li>Portuguese</li><li>Dutch</li><li>Polish</li><li>Turkish</li><li>Indonesian</li><li>Vietnamese</li><li>Russian</li><li>Arabic</li><li>Hindi</li><li>Hebrew</li><li>Thai</li><li>Chinese (Simplified)</li><li>Chinese (Traditional)</li><li>Japanese</li><li>Korean</li>
+    </ul>
+    <p>English and languages with Latin letters read best. Chinese, Japanese, Arabic and Hindi work too, but they make more mistakes, so check the result with care. If your text mixes a language with English, keep the box "Also read English words" ticked.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap col">
+    <h2>Questions people ask</h2>
+    <details>
+      <summary>Is this image to text converter free?</summary>
+      <p>Yes. It is free, with no sign up and no daily limit. You can add up to 20 images at a time, and then add more when those are done.</p>
+    </details>
+    <details>
+      <summary>Can it read handwriting?</summary>
+      <p>Not well. The reading engine is trained on printed text. Neat block letters sometimes work, but joined handwriting usually comes out wrong. We say this up front so you do not waste time.</p>
+    </details>
+    <details>
+      <summary>Does it work on iPhone and Android?</summary>
+      <p>Yes. Open this page in Safari or Chrome on your phone and choose a photo. iPhone HEIC photos work too. Phones also have their own option: Live Text on iPhone and Google Lens on Android. This tool is handy when you need many images at once, a .txt file, or a computer.</p>
+    </details>
+    <details>
+      <summary>How do I get the text into Word?</summary>
+      <p>Click Copy text, open Word, and paste. Or click Download .txt and open the file in Word. You get the words only. Fonts, colors, tables and columns are not kept.</p>
+    </details>
+    <details>
+      <summary>Is this an AI image to text tool?</summary>
+      <p>It uses Tesseract, an open-source reading engine. Since version 4, Tesseract reads lines of text with a neural network, which is a type of AI. It does not describe pictures. It only reads the words in them.</p>
+    </details>
+    <details>
+      <summary>Why are some words wrong?</summary>
+      <p>Most mistakes come from a tilted or dark photo, tiny text, a fancy font, or the wrong language setting. Check the tips on this page, then try again. The note above each result shows how sure the tool is.</p>
+    </details>
+  </div>
+</section>
+
+<script src="{{root}}assets/js/ocr.js" defer></script>

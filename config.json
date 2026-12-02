@@ -1,0 +1,14 @@
+{
+  "siteName": "Image to Text",
+  "siteUrl": "https://image-to-text.vercel.app",
+  "owner": "Tech Cube Org",
+  "contactEmail": "",
+  "nav": [
+    { "label": "Image to Text", "href": "/" },
+    { "label": "About", "href": "/about" }
+  ],
+  "footerLinks": [
+    { "label": "About", "href": "/about" },
+    { "label": "Privacy Policy", "href": "/privacy" }
+  ]
+}

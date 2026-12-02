@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Image to Text</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#121418);--card:light-dark(#fff,#1a1d22);--ink:light-dark(#14161b,#eceae4);--soft:light-dark(#555,#aaa);--line:light-dark(#dcdcd6,#2c3038)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:var(--soft);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.hint{font-weight:400;color:var(--soft);font-size:13px}
+input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);min-height:44px}
+.row{display:grid;grid-template-columns:1fr 1.3fr auto;gap:8px;margin-bottom:8px;align-items:center}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--card);border-color:var(--ink)}
+button.x{padding:8px 12px}
+.msg{min-height:24px;font-weight:600}
+.msg.bad{color:#c0392b}.msg.good{color:#1e8449}
+.hidden{display:none}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Image to Text admin</h1>
+  <p class="sub">Change the site settings. Saving updates config.json on GitHub, and Vercel rebuilds every page in about a minute.</p>
+
+  <form id="login" class="card">
+    <h2>Log in</h2>
+    <label for="pw">Admin password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p></p>
+    <button class="main" type="submit">Log in</button>
+    <p class="msg" id="login-msg" role="status"></p>
+  </form>
+
+  <form id="edit" class="hidden">
+    <div class="card">
+      <h2>Site</h2>
+      <label for="siteName">Site name <span class="hint">Shown in the header, footer and on pages.</span></label>
+      <input id="siteName" required>
+      <label for="siteUrl">Site URL <span class="hint">Your full address, like https://yourdomain.com. Used for links Google reads and the sitemap.</span></label>
+      <input id="siteUrl" type="url" required>
+      <label for="owner">Owner <span class="hint">Who runs the site. Shown in the footer and About page.</span></label>
+      <input id="owner" required>
+      <label for="contactEmail">Contact email <span class="hint">Leave empty to hide it.</span></label>
+      <input id="contactEmail" type="email">
+    </div>
+    <div class="card">
+      <h2>Header menu</h2>
+      <div id="nav"></div>
+      <button type="button" data-add="nav">Add link</button>
+    </div>
+    <div class="card">
+      <h2>Footer links</h2>
+      <div id="footerLinks"></div>
+      <button type="button" data-add="footerLinks">Add link</button>
+    </div>
+    <button class="main" type="submit">Save and publish</button>
+    <p class="msg" id="edit-msg" role="status"></p>
+  </form>
+</main>
+<script>
+{
+  const api = 'api/config';
+  let pw = '', sha = '';
+  const $ = (id) => document.getElementById(id);
+
+  function linkRow(box, l) {
+    const r = document.createElement('div');
+    r.className = 'row';
+    r.innerHTML = '<input placeholder="Label" aria-label="Label"><input placeholder="/page or https://..." aria-label="Link"><button type="button" class="x" aria-label="Remove link">Remove</button>';
+    r.children[0].value = l.label || '';
+    r.children[1].value = l.href || '';
+    r.children[2].onclick = () => r.remove();
+    box.appendChild(r);
+  }
+  function readLinks(id) {
+    return [...$(id).querySelectorAll('.row')].map((r) => ({ label: r.children[0].value.trim(), href: r.children[1].value.trim() })).filter((l) => l.label || l.href);
+  }
+  document.querySelectorAll('[data-add]').forEach((b) => b.onclick = () => linkRow($(b.dataset.add), {}));
+
+  async function call(method, body) {
+    const r = await fetch(api, { method, headers: { 'Content-Type': 'application/json', 'x-admin-password': pw }, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Something went wrong.');
+    return j;
+  }
+
+  $('login').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    pw = $('pw').value;
+    const m = $('login-msg'); m.className = 'msg'; m.textContent = 'Checking…';
+    try {
+      const { config, sha: s } = await call('GET');
+      sha = s;
+      ['siteName', 'siteUrl', 'owner', 'contactEmail'].forEach((k) => { $(k).value = config[k] || ''; });
+      ['nav', 'footerLinks'].forEach((k) => { $(k).innerHTML = ''; (config[k] || []).forEach((l) => linkRow($(k), l)); });
+      $('login').classList.add('hidden');
+      $('edit').classList.remove('hidden');
+    } catch (err) { m.className = 'msg bad'; m.textContent = err.message; }
+  });
+
+  $('edit').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const m = $('edit-msg'); m.className = 'msg'; m.textContent = 'Saving…';
+    const config = {
+      siteName: $('siteName').value, siteUrl: $('siteUrl').value, owner: $('owner').value,
+      contactEmail: $('contactEmail').value, nav: readLinks('nav'), footerLinks: readLinks('footerLinks')
+    };
+    try {
+      const j = await call('PUT', { config, sha });
+      sha = j.sha;
+      m.className = 'msg good'; m.textContent = 'Saved. The live site will update in about a minute.';
+    } catch (err) { m.className = 'msg bad'; m.textContent = err.message; }
+  });
+}
+</script>
+</body>
+</html>
